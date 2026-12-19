@@ -2,7 +2,7 @@
 import { t as translateCopy } from "@/lib/i18n";
 
 
-import React, { startTransition, useEffect, useState } from "react";
+import React, { startTransition, useEffect, useId, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { t, type Locale } from "@/lib/i18n";
@@ -78,10 +78,11 @@ function Toggle({
   label: string;
   description?: string;
 }) {
-  // Stable IDs derived from the label text so the switch button can reference
-  // its visible label and optional description via aria-labelledby /
+  // Stable, collision-free IDs generated via useId() so the switch button can
+  // reference its visible label and optional description via aria-labelledby /
   // aria-describedby rather than a duplicated aria-label string.
-  const baseId = `toggle-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+  const generatedId = useId();
+  const baseId = `toggle-${generatedId}`;
   const labelId = `${baseId}-label`;
   const descriptionId = `${baseId}-description`;
 
@@ -146,7 +147,8 @@ function SelectField({
   options: { value: string; label: string }[];
   error?: string;
 }) {
-  const fieldId = `setting-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+  const generatedId = useId();
+  const fieldId = `setting-${generatedId}`;
   const descriptionId = `${fieldId}-description`;
   const errorId = `${fieldId}-error`;
   const describedBy = [description && descriptionId, error && errorId]

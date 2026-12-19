@@ -1,5 +1,5 @@
 // src/app/layout.tsx
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
 
 import "./globals.css";
@@ -14,6 +14,7 @@ import RegisterSW from "@/components/RegisterSW";
 import { FeatureFlagsProvider } from "@/components/FeatureFlagsProvider";
 import { FlagDebugPanel } from "@/components/admin/FlagDebugPanel";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
+import { SkipLink } from "@/components/layout/SkipLink";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,24 +36,14 @@ const manrope = Manrope({
   variable: "--font-manrope",
 });
 
-/**
- * External CDN resources loaded by the app. Each entry MUST carry a valid
- * Subresource Integrity (SRI) hash so a compromised CDN cannot inject code.
- * Hashes are sha384 and are verified on build by scripts/verify-sri.mjs.
- */
-const EXTERNAL_RESOURCES = [
-  {
-    href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
-    integrity:
-      "sha384-REPLACE_WITH_INTER_CSS_SHA384",
-  },
-] as const;
+export const viewport: Viewport = {
+  themeColor: "#1a3a1a",
+};
 
 export const metadata: Metadata = {
   title: "Amana — Secure Agricultural Escrow",
   description: "Blockchain-powered agricultural trade settlement",
   manifest: "/manifest.json",
-  themeColor: "#1a3a1a",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
@@ -110,27 +101,13 @@ export default function RootLayout({
   return (
     <html lang="en-NG" dir="ltr" suppressHydrationWarning>
       <head>
-        {EXTERNAL_RESOURCES.map((resource) => (
-          <link
-            key={resource.href}
-            rel="stylesheet"
-            href={resource.href}
-            integrity={resource.integrity}
-            crossOrigin="anonymous"
-          />
-        ))}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${manrope.variable} font-sans bg-primary text-text-primary antialiased`}
       >
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:inline-block focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-base focus:font-semibold focus:text-black focus:shadow-lg focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:focus:bg-black dark:focus:text-white dark:focus-visible:outline-white"
-        >
-          Skip to main content
-        </a>
         <LocaleProvider>
+          <SkipLink />
           <ThemeProvider>
             <AnalyticsProvider>
               <AuthProvider>
